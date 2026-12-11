@@ -23,7 +23,7 @@ SECTION_WORDS = re.compile(
     r"supplement|procedure|containment|status|ecology|research|analysis|timeline)s?\b", re.I)
 # итерация 3: слово целиком — «Interview Log» раздел, «Interviewer:» реплика
 META_SECTIONS = re.compile(r"^(item ?#|object class)", re.I)
-LEVEL_IN_LABEL = re.compile(r"level\s*([0-6])|clearance\s*([0-6])|([0-6])\s*/\s*\d{3,4}", re.I)
+LEVEL_IN_LABEL = re.compile(r"level\s*([0-6])|clearance\s*([0-6])|(?<![\d/])([0-6])\s*/\s*\d{3,4}(?![\d/])", re.I)   # 12.12: не ловить даты 7/12/1977
 
 
 def level_from_label(label: str):
